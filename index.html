@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Waktu Paruh Kafein</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="widget-container" aria-label="Kalkulator Waktu Paruh Kafein">
+        <h2>⏱️ Jam Waktu Paruh Kafein</h2>
+        
+        <!-- Notifikasi Eror Kustom (Menghindari alert standar browser) -->
+        <div id="errorBadge" class="error-badge" style="display: none;"></div>
+
+        <div class="form-group">
+            <label for="drinkType">Jenis Minuman</label>
+            <select id="drinkType">
+                <option value="63">Espresso Shot (63 mg)</option>
+                <option value="120">Kopi Tetes / Drip 12oz (120 mg)</option>
+                <option value="80">Minuman Energi (80 mg)</option>
+                <option value="47">Teh Hitam (47 mg)</option>
+                <option value="34">Soda (34 mg)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Jumlah Porsi</label>
+            <input type="number" id="quantity" value="1" min="0.1" step="0.5">
+        </div>
+
+        <div class="form-group">
+            <label for="consumeTime">Waktu Konsumsi</label>
+            <input type="datetime-local" id="consumeTime">
+        </div>
+
+        <button id="btnHitung">Catat & Hitung</button>
+
+        <!-- Area Hasil yang Terintegrasi -->
+        <section class="results" id="resultsPanel" style="display: none;">
+            <div class="caffeine-total">
+                Total Kafein: <span id="totalCaffeine">0</span> mg
+            </div>
+            
+            <div class="countdown-box">
+                <div class="countdown-label">Waktu Menuju Aman (&lt; 20mg)</div>
+                <div class="countdown-text" id="countdownTimer">00j 00m 00d</div>
+            </div>
+
+            <div class="message" id="friendlyMessage"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

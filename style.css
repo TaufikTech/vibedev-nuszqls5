@@ -1,0 +1,167 @@
+/* style.css */
+
+:root {
+    --bg-gradient: linear-gradient(120deg, #0c2ff5 0%, #5dd824 100%);
+    --glass-bg: rgba(255, 255, 255, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-focus: rgba(255, 255, 255, 0.8);
+    --text-main: #2c3e50;
+    --accent-color: #ff7e5f;
+    --accent-hover: #feb47b;
+    --danger-color: #c0392b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+.widget-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    padding: 32px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+    transition: all 0.3s ease;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.error-badge {
+    background: rgba(231, 76, 60, 0.2);
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+select, input[type="number"], input[type="datetime-local"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+select:focus, input:focus {
+    border-color: var(--accent-color);
+    background: var(--glass-focus);
+    box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+}
+
+button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.results {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--glass-border);
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.caffeine-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e67e22;
+}
+
+.countdown-box {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 18px;
+    margin: 16px 0;
+}
+
+.countdown-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.countdown-text {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    /* Menghentikan teks bergoyang saat angka berubah */
+    font-variant-numeric: tabular-nums; 
+}
+
+.message {
+    font-style: italic;
+    color: #4f5d75;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding: 0 10px;
+}
